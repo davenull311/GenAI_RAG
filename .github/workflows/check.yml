@@ -1,0 +1,46 @@
+name: RAG checks
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    strategy:
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.11"}
+          - {os: windows-latest, python: "3.12"}
+          - {os: macos-latest, python: "3.13"}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ".[mcp]"
+      - run: python -m unittest discover -s tests -v
+      - run: genai-rag --home .rag index --keywords-only examples
+      - run: genai-rag --home .rag search "open house" --json
+
+  local-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright
+      - run: docker compose config --quiet
+      - run: docker compose up -d --build
+      - run: python tests/smoke_local.py
+      - if: always()
+        run: docker compose down --volumes

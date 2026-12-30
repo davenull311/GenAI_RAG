@@ -1,0 +1,8 @@
+# Do not send user files or notebook outputs to the image builder.
+**
+!Dockerfile
+!pyproject.toml
+!README.md
+!genai_rag/
+!genai_rag/**
+genai_rag/**/__pycache__/
