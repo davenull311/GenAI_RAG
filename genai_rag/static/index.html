@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GenAI RAG · Document search</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+    <rect width="34" height="34" rx="9" fill="#185449"/>
+    <path d="m6 13 11-6 11 6-11 6z" fill="#d4f399"/>
+    <path d="m6 18 11 6 11-6M6 23l11 6 11-6" fill="none" stroke="#fff" stroke-width="1.6"/>
+  </svg>GenAI RAG</div>
+  <span id="privacy">Connecting…</span>
+</header>
+<main>
+  <aside>
+    <div class="caps">Your library</div>
+    <div id="count">Checking index…</div>
+    <ul id="roots"></ul>
+    <button type="button" id="refresh" disabled>↻ &nbsp;Refresh index</button>
+    <small id="when"></small>
+    <details id="warnings" hidden><summary id="skipped"></summary><p id="notes"></p></details>
+    <hr>
+    <div class="caps">Retrieval</div><p id="embedding"></p>
+    <div class="caps">Answers</div><p id="provider"></p>
+  </aside>
+  <section>
+    <h1>Ask your documents.</h1>
+    <p id="hint">Find passages in your selected folders.</p>
+    <form id="form">
+      <div class="modes" role="group" aria-label="Query mode">
+        <button type="button" data-mode="ask" aria-pressed="true">Ask</button>
+        <button type="button" data-mode="search" aria-pressed="false">Search</button>
+        <button type="button" data-mode="prompt" aria-pressed="false">Chat prompt</button>
+      </div>
+      <div class="box">
+        <textarea id="question" aria-label="Question" rows="3" maxlength="2000"
+          required placeholder="What would you like to know?"></textarea>
+        <div class="row"><label>Passages <select id="k">
+          <option>1</option><option>2</option><option>3</option><option selected>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+        </select></label><button id="submit" disabled>Ask ↗</button></div>
+      </div>
+      <label id="permission" hidden><input type="checkbox" id="consent"> <span id="share"></span></label>
+    </form>
+    <div id="samples" hidden>
+      <small>Try a sample question</small>
+      <button>How long can I borrow the thermal camera?</button>
+      <button>When is the open house?</button>
+    </div>
+    <p role="status" id="message"></p>
+    <article hidden id="response">
+      <div class="row"><h2 id="title"></h2><button id="copy">Copy</button></div>
+      <div id="body"></div>
+    </article>
+    <div id="sources"></div>
+  </section>
+</main>
+</body></html>
